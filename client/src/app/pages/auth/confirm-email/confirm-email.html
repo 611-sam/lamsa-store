@@ -1,0 +1,32 @@
+<h1>Confirm email</h1>
+@if (mailFailed()) {
+  <p class="notice-line">
+    We could not send the code to that address, so nothing is on its way. Use Resend code to try again. If you are
+    running the site yourself with MAIL_MODE=console, the code is printed in the server log instead of being emailed.
+  </p>
+} @else {
+  <p class="muted">We sent a 6 digit code to your email.</p>
+}
+<form (submit)="onSubmit($event)">
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" class="form-control"
+      [formField]="confirmForm.email" [class.is-invalid]="showError(confirmForm.email())">
+    @if (showError(confirmForm.email())) {
+      <small class="error-text">{{ confirmForm.email().errors()[0].message }}</small>
+    }
+  </div>
+  <div class="field">
+    <label for="confirmOTP">Code</label>
+    <input id="confirmOTP" type="text" class="form-control" placeholder="6 digits"
+      [formField]="confirmForm.confirmOTP" [class.is-invalid]="showError(confirmForm.confirmOTP())">
+    @if (showError(confirmForm.confirmOTP())) {
+      <small class="error-text">{{ confirmForm.confirmOTP().errors()[0].message }}</small>
+    }
+  </div>
+  <button class="btn-solid full" type="submit">Confirm</button>
+  <button class="btn-ghost full" type="button" (click)="resendOtp()">Resend code</button>
+  <div class="form-links">
+    <a class="link-quiet" routerLink="/auth/login">Back to sign in</a>
+  </div>
+</form>

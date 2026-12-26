@@ -1,0 +1,38 @@
+{
+  "name": "lamsa-server",
+  "version": "1.0.0",
+  "description": "Lamsa store API: Express, MongoDB, JWT auth, Cloudinary uploads",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seed.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "keywords": ["mean", "express", "mongodb", "ecommerce"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^1.41.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.5",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nanoid": "^6.0.2",
+    "nodemailer": "^10.6.10",
+    "slugify": "^1.6.9",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "chalk": "^4.1.2",
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,101 @@
+<section class="section narrow">
+  @if (placed(); as order) {
+    <p class="eyebrow">Order placed</p>
+    <h1>Thank you, {{ order.shippingAddress.fullName.split(' ')[0] }}.</h1>
+    <p class="muted">
+      We have your order and will call the number you gave us to confirm delivery.
+      Payment is cash on delivery.
+    </p>
+
+    <div class="order-card">
+      <div class="order-row"><span>Order number</span><strong>{{ order.orderNumber }}</strong></div>
+      <div class="order-row"><span>Items</span><strong>{{ order.items.length }}</strong></div>
+      <div class="order-row"><span>Subtotal</span><strong>{{ order.itemsTotal | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+      <div class="order-row"><span>Shipping</span><strong>{{ order.shipping ? (order.shipping | currency: 'EGP' : 'symbol' : '1.0-0') : 'Free' }}</strong></div>
+      @if (order.discount) {
+        <div class="order-row"><span>Coupon {{ order.couponCode }}</span><strong>-{{ order.discount | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+      }
+      <div class="order-row total"><span>Total</span><strong>{{ order.total | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+    </div>
+
+    <div class="cart-actions">
+      <a class="btn-solid" routerLink="/orders">See my orders</a>
+      <a class="btn-ghost" routerLink="/products">Keep shopping</a>
+    </div>
+  } @else if (!cart.items().length) {
+    <p class="eyebrow">Checkout</p>
+    <h1>Your cart is empty.</h1>
+    <p class="muted">Add something you like and come back here.</p>
+    <a class="btn-solid" routerLink="/products">Browse products</a>
+  } @else {
+    <p class="eyebrow">Checkout</p>
+    <h1>Where should it go?</h1>
+    <p class="muted">Cash on delivery, no card needed.</p>
+
+    <div class="checkout-grid">
+      <form class="checkout-form" (submit)="$event.preventDefault(); placeOrder()">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" class="form-control" type="text" [value]="form().fullName"
+            (input)="update('fullName', $any($event.target).value)" placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" class="form-control" type="tel" [value]="form().phone"
+            (input)="update('phone', $any($event.target).value)" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" class="form-control" type="text" [value]="form().city"
+            (input)="update('city', $any($event.target).value)" placeholder="Cairo">
+        </div>
+        <div class="field">
+          <label for="street">Street and building</label>
+          <input id="street" class="form-control" type="text" [value]="form().street"
+            (input)="update('street', $any($event.target).value)" placeholder="12 Nile Street, flat 4">
+        </div>
+        <div class="field">
+          <label for="notes">Notes for the courier</label>
+          <textarea id="notes" class="form-control" rows="2" [value]="form().notes"
+            (input)="update('notes', $any($event.target).value)" placeholder="Optional"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="coupon">Coupon code</label>
+          <div class="coupon-row">
+            <input id="coupon" class="form-control" type="text" [value]="couponInput()"
+              (input)="couponInput.set($any($event.target).value)" placeholder="WELCOME10">
+            @if (coupon()) {
+              <button class="btn-ghost" type="button" (click)="removeCoupon()">Remove</button>
+            } @else {
+              <button class="btn-ghost" type="button" (click)="applyCoupon()">Apply</button>
+            }
+          </div>
+        </div>
+
+        <button class="btn-solid full" type="submit" [disabled]="placing()">
+          {{ placing() ? 'Placing the order…' : 'Place the order' }}
+        </button>
+      </form>
+
+      <aside class="checkout-summary">
+        <h3>Your order</h3>
+        @for (item of cart.items(); track item.key) {
+          <div class="summary-line">
+            <span>
+              {{ item.quantity }} × {{ item.name }}
+              @if (item.optionValue) { <em class="muted">({{ item.optionLabel }}: {{ item.optionValue }})</em> }
+            </span>
+            <strong>{{ item.price * item.quantity | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong>
+          </div>
+        }
+        <div class="summary-line"><span>Subtotal</span><strong>{{ subtotal() | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+        <div class="summary-line"><span>Shipping</span><strong>{{ shipping() ? (shipping() | currency: 'EGP' : 'symbol' : '1.0-0') : 'Free' }}</strong></div>
+        @if (discount()) {
+          <div class="summary-line discount"><span>Coupon</span><strong>-{{ discount() | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+        }
+        <div class="summary-line total"><span>Total</span><strong>{{ total() | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+      </aside>
+    </div>
+  }
+</section>

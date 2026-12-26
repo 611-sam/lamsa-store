@@ -1,0 +1,27 @@
+<div class="field">
+  <label for="category">Category</label>
+  <select id="category" class="form-select"
+    [ngModel]="productService.category()"
+    (ngModelChange)="productService.category.set($event)">
+    <option selected value="">All categories</option>
+    <option value="clothing">Clothing</option>
+    <option value="makeup">Makeup</option>
+    <option value="skincare">Skincare</option>
+  </select>
+</div>
+
+<div class="price-filter">
+  <label>
+    <span>From</span>
+    <input type="number" min="0" step="50" placeholder="0"
+      [ngModel]="productService.priceMin()" (ngModelChange)="setMin($event)">
+  </label>
+  <label>
+    <span>to</span>
+    <input type="number" min="0" step="50" placeholder="3000"
+      [ngModel]="productService.priceMax()" (ngModelChange)="setMax($event)">
+  </label>
+  @if (productService.priceMin() !== null || productService.priceMax() !== null) {
+    <button type="button" (click)="clear()">Clear price</button>
+  }
+</div>

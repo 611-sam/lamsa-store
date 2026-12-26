@@ -1,0 +1,75 @@
+<section class="section narrow">
+  <p class="eyebrow">My account</p>
+
+  @if (profile(); as p) {
+    <div class="profile-head">
+      <div class="avatar">
+        @if (p.image?.url) {
+          <img [src]="p.image?.url" [alt]="p.name">
+        } @else {
+          <span>{{ initials() }}</span>
+        }
+      </div>
+      <div>
+        <h1>{{ p.name }}</h1>
+        <p class="muted">{{ p.email }}</p>
+        <p class="muted">
+          <span class="badge">{{ p.role }}</span>
+          {{ orders().length }} orders · {{ spent() | currency: 'EGP' : 'symbol' : '1.0-0' }} spent
+        </p>
+        <label class="btn-ghost upload-btn">
+          {{ uploading() ? 'Uploading…' : 'Change photo' }}
+          <input type="file" accept="image/*" (change)="onAvatar($event)" hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div>
+        <h3>Details</h3>
+        <form (submit)="$event.preventDefault(); save()">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" class="form-control" type="text" [value]="form().name"
+              (input)="update('name', $any($event.target).value)">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" class="form-control" type="tel" [value]="form().phone"
+              (input)="update('phone', $any($event.target).value)" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" class="form-control" type="text" [value]="form().city"
+              (input)="update('city', $any($event.target).value)">
+          </div>
+          <div class="field">
+            <label for="street">Street and building</label>
+            <input id="street" class="form-control" type="text" [value]="form().street"
+              (input)="update('street', $any($event.target).value)">
+          </div>
+          <p class="field-hint">We use this address to fill in checkout for you.</p>
+          <button class="btn-solid" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : 'Save details' }}
+          </button>
+        </form>
+      </div>
+
+      <aside class="profile-side">
+        <h3>Shortcuts</h3>
+        <a class="side-link" routerLink="/orders">My orders <span>{{ orders().length }}</span></a>
+        <a class="side-link" routerLink="/wishlist">Saved pieces <span>{{ wishlist.items().length }}</span></a>
+        @if (p.role === 'admin') {
+          <a class="side-link" routerLink="/admin/dashboard">Store dashboard <span>→</span></a>
+        }
+
+        <h3 class="side-gap">Appearance</h3>
+        <button class="btn-ghost full" type="button" (click)="theme.toggle()">
+          Switch to {{ theme.theme() === 'dark' ? 'light' : 'dark' }} theme
+        </button>
+      </aside>
+    </div>
+  } @else {
+    <p class="muted">Loading your account…</p>
+  }
+</section>

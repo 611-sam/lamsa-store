@@ -1,0 +1,56 @@
+<section class="cat-hero" [style.--stage]="tint()">
+  <div class="cat-hero-inner">
+    <div class="cat-hero-left">
+      <div class="cat-hero-copy">
+        <p class="eyebrow">{{ categoryLabel() }}</p>
+        <h1>Made to be kept.<br>Chosen to be seen.</h1>
+        <p class="muted">Turn the circle to move through the pieces. Every item is checked, photographed and priced before it goes live.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-glow"></div>
+        <div class="ring">
+          @for (p of items(); track (p._id ?? p.id ?? p.key); let i = $index) {
+            <div class="ring-item"
+                 [class.is-front]="isFront(i)"
+                 [class.is-far]="isFar(i)"
+                 [class.is-off-stage]="isOffStage(i)"
+                 [style.transform]="pose(i)"
+                 (click)="select(i)">
+              <div class="ring-figure">
+                @if (img(p)) {
+                  <img [src]="img(p)" [alt]="p.name" loading="lazy">
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" (click)="prev()" aria-label="Previous">&#8592;</button>
+          <span class="stage-counter">{{ counter() }}</span>
+          <button type="button" (click)="next()" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    @if (front(); as f) {
+      <aside class="cat-panel">
+        <p class="panel-label">CURATED PIECE</p>
+        <h2>{{ f.name }}</h2>
+        <p class="panel-price">{{ f.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</p>
+        <p class="panel-desc">{{ f.description }}</p>
+        @if (f.tags?.length) {
+          <div class="panel-tags">
+            @for (tag of f.tags; track tag) { <span>{{ tag }}</span> }
+          </div>
+        }
+        <div class="panel-meta">
+          <span>{{ f.category }}</span>
+          <span>In stock {{ stock(f) }}</span>
+        </div>
+        <button class="btn-solid" type="button" (click)="cart.add(f)">Add to cart</button>
+      </aside>
+    }
+  </div>
+</section>

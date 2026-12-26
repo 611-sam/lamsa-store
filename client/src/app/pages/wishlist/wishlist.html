@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="section-head">
+    <h1>Saved pieces</h1>
+    <span class="muted">{{ wishlist.items().length }} saved</span>
+  </div>
+
+  @if (!wishlist.items().length) {
+    <p class="muted">Nothing saved yet. Tap the heart on any product to keep it here.</p>
+    <a class="btn-solid" routerLink="/products">Browse products</a>
+  } @else {
+    <div class="grid-products">
+      @for (product of wishlist.items(); track product._id) {
+        <article class="product-card">
+          <div class="product-media">
+            @if (img(product)) {
+              <img [src]="img(product)" [alt]="product.name" loading="lazy">
+            }
+            <button class="heart is-on" type="button" (click)="wishlist.toggle(product)" aria-label="Remove from wishlist">
+              <i class="bi bi-heart-fill"></i>
+            </button>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">{{ product.category }}</span>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-foot">
+              <span class="price">{{ product.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+              <span class="card-actions">
+                <button class="btn-ghost add-btn" type="button" [disabled]="!stock(product)" (click)="cart.add(product)">
+                  {{ stock(product) ? 'Add' : 'Sold out' }}
+                </button>
+                <a class="btn-ghost" [routerLink]="['/products', product._id]">Details</a>
+              </span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

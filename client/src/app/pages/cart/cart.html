@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="section-head">
+    <h1>Your cart</h1>
+    <span class="muted">{{ cart.count() }} items</span>
+  </div>
+
+  @if (cart.items().length) {
+    <p class="ship-line">
+      @if (hasFreeShipping()) {
+        <strong>Free shipping</strong> on this order.
+      } @else {
+        Add <strong>{{ remainingForFreeShipping() | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong> more to get free shipping.
+      }
+    </p>
+
+    <div class="cart-list">
+      @for (item of cart.items(); track item.key) {
+        <article class="cart-row">
+          <div class="cart-media">
+            @if (item.image) { <img [src]="item.image" [alt]="item.name"> }
+          </div>
+          <div class="cart-body">
+            <span class="product-cat">{{ item.category }}</span>
+            <h3>{{ item.name }}</h3>
+            @if (item.optionValue) {
+              <span class="cart-option">{{ item.optionLabel }}: {{ item.optionValue }}</span>
+            }
+            <span class="muted">{{ item.price | currency: 'EGP' : 'symbol' : '1.0-0' }} each</span>
+          </div>
+          <div class="cart-qty">
+            <button type="button" (click)="cart.decrease(item.key)" aria-label="Decrease">&#8722;</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="cart.increase(item.key)" aria-label="Increase">+</button>
+          </div>
+          <div class="cart-sum">
+            {{ item.price * item.quantity | currency: 'EGP' : 'symbol' : '1.0-0' }}
+          </div>
+          <button class="btn-ghost danger" type="button" (click)="cart.remove(item.key)">Remove</button>
+        </article>
+      }
+    </div>
+
+    <div class="cart-foot">
+      <div>
+        <span class="muted">Total</span>
+        <p class="price big">{{ cart.total() | currency: 'EGP' : 'symbol' : '1.0-0' }}</p>
+      </div>
+      <div class="cart-actions">
+        <a class="btn-ghost" routerLink="/products">Continue shopping</a>
+        <a class="btn-solid" routerLink="/checkout">Checkout</a>
+      </div>
+    </div>
+  } @else {
+    <p class="muted">Your cart is empty.</p>
+    <a class="btn-solid" routerLink="/products">Browse products</a>
+  }
+</section>

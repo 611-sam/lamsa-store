@@ -1,0 +1,25 @@
+<div class="admin-head">
+  <h1>Manage products</h1>
+  <button class="btn-solid" (click)="openAdd()">Add product</button>
+</div>
+
+@if (productService.adminProducts.isLoading()) {
+  <p class="muted">Loading...</p>
+} @else {
+  <div class="admin-list">
+    @for (product of list(); track key(product)) {
+      <div class="admin-row">
+        <div>
+          <h3>{{ product.name }}</h3>
+          <p class="muted">{{ product.category }} — {{ product.price | currency: 'EGP' : 'symbol' : '1.0-0' }} — stock {{ stock(product) }}</p>
+        </div>
+        <div class="row-actions">
+          <button class="btn-ghost" (click)="openEdit(key(product))">Edit</button>
+          <button class="btn-ghost danger" (click)="openDelete(key(product))">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">No products.</p>
+    }
+  </div>
+}

@@ -1,0 +1,66 @@
+<div class="admin-head">
+  <h1>Coupons</h1>
+</div>
+
+<div class="admin-grid">
+  <section class="admin-panel">
+    <h3>New coupon</h3>
+    <div class="field">
+      <label for="code">Code</label>
+      <input id="code" class="form-control" type="text" [value]="code()" (input)="code.set($any($event.target).value)" placeholder="RAMADAN20">
+    </div>
+    <div class="field">
+      <label for="type">Type</label>
+      <select id="type" class="form-select" [value]="type()" (change)="type.set($any($event.target).value)">
+        <option value="percent">Percent off</option>
+        <option value="fixed">Fixed amount off</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="value">Value</label>
+      <input id="value" class="form-control" type="number" [value]="value()" (input)="value.set(+$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label for="min">Minimum subtotal</label>
+      <input id="min" class="form-control" type="number" [value]="minSubtotal()" (input)="minSubtotal.set(+$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label for="uses">Maximum uses (0 = unlimited)</label>
+      <input id="uses" class="form-control" type="number" [value]="maxUses()" (input)="maxUses.set(+$any($event.target).value)">
+    </div>
+    <div class="field">
+      <label for="desc">Note</label>
+      <input id="desc" class="form-control" type="text" [value]="description()" (input)="description.set($any($event.target).value)" placeholder="Shown to nobody but you">
+    </div>
+    <button class="btn-solid full" type="button" [disabled]="saving()" (click)="create()">
+      {{ saving() ? 'Saving…' : 'Create coupon' }}
+    </button>
+  </section>
+
+  <section class="admin-panel">
+    <h3>All coupons</h3>
+    @if (loading()) {
+      <p class="muted">Loading…</p>
+    } @else {
+      @for (coupon of coupons(); track coupon._id) {
+        <div class="coupon-row-item">
+          <div>
+            <strong>{{ coupon.code }}</strong>
+            <span class="muted">
+              {{ coupon.type === 'percent' ? coupon.value + '% off' : (coupon.value | currency: 'EGP' : 'symbol' : '1.0-0') + ' off' }}
+              · used {{ coupon.usedCount ?? 0 }}{{ coupon.maxUses ? '/' + coupon.maxUses : '' }}
+            </span>
+          </div>
+          <div class="row-actions">
+            <button class="btn-ghost" type="button" (click)="toggle(coupon)">
+              {{ coupon.isActive ? 'Pause' : 'Activate' }}
+            </button>
+            <button class="btn-ghost danger" type="button" (click)="remove(coupon)">Delete</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">No coupons yet.</p>
+      }
+    }
+  </section>
+</div>

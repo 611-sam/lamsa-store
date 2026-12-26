@@ -1,0 +1,165 @@
+<!-- Storefront home, built section for section to the reference layout. -->
+<section class="rf-hero">
+  <div class="rf-hero-copy">
+    <p class="rf-eyebrow">Personal skincare · لمسة</p>
+    <h1 class="rf-headline">
+      <span class="rf-accent-line">Transform</span>
+      <span class="rf-dark-line">Your Everyday</span>
+    </h1>
+    <p class="rf-lede">
+      Skincare, makeup and clothing picked one piece at a time,<br>
+      checked by hand and delivered to your door in Egypt.
+    </p>
+    <div class="rf-cta">
+      <a class="rf-btn" routerLink="/products">Shop Now</a>
+      <a class="rf-btn-ghost" routerLink="/about">
+        <span class="rf-play" aria-hidden="true">&#9654;</span> Watch video
+      </a>
+    </div>
+    <div class="rf-badges">
+      <span class="rf-badge">80%<small>natural</small></span>
+      <span class="rf-badge">cruelty<small>free</small></span>
+      <span class="rf-badge">herbal<small>blends</small></span>
+      <span class="rf-badge">derma<small>tested</small></span>
+    </div>
+  </div>
+
+  <div class="rf-hero-art">
+    <span class="rf-blob" aria-hidden="true"></span>
+    <span class="rf-blob two" aria-hidden="true"></span>
+    <figure class="rf-stage">
+      @if (heroImage()) { <img [src]="heroImage()" alt="لمسة product" fetchpriority="high"> }
+    </figure>
+    <figure class="rf-inset">
+      @if (insetImage()) { <img [src]="insetImage()" alt="" loading="lazy"> }
+    </figure>
+    <svg class="rf-dash" viewBox="0 0 160 120" aria-hidden="true">
+      <path d="M4 8 C 60 20, 96 60, 150 108" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" />
+    </svg>
+  </div>
+</section>
+
+<section class="rf-stat">
+  <div class="rf-stat-inner">
+    <p class="rf-stat-copy">Loved by over 12,000 customers<br>across Egypt</p>
+    <div class="rf-stat-block">
+      <div class="rf-stat-value">18k+</div>
+      <div class="rf-stat-cap">pieces sold this year</div>
+    </div>
+    <div class="rf-stat-block">
+      <div class="rf-stat-value">4.9</div>
+      <div class="rf-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      <div class="rf-stat-cap">customer ratings</div>
+    </div>
+  </div>
+</section>
+
+<section class="rf-section">
+  <div class="rf-head">
+    <div>
+      <h2 class="rf-title">Our <span class="rf-accent">Star</span> Products</h2>
+      <p class="rf-sub">The pieces customers come back for, chosen one by one.</p>
+    </div>
+    <div class="rf-arrows">
+      <button class="rf-arrow" type="button" (click)="shift(-1)" aria-label="Previous products">&#8592;</button>
+      <button class="rf-arrow is-filled" type="button" (click)="shift(1)" aria-label="Next products">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="rf-grid three">
+    @for (p of starRow(); track p._id) {
+      <article class="rf-card">
+        <div class="rf-tile" [class.tint-a]="$index % 3 === 0" [class.tint-b]="$index % 3 === 1" [class.tint-c]="$index % 3 === 2">
+          @if (img(p)) { <img [src]="img(p)" [alt]="p.name" loading="lazy"> }
+        </div>
+        <div class="rf-card-body">
+          <h3 class="rf-card-name"><a [routerLink]="['/products', p._id]">{{ p.name }}</a></h3>
+          <span class="rf-price">{{ p.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+          <button class="rf-add-small" type="button" (click)="add(p)">Add to cart</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="muted">Products are loading…</p>
+    }
+  </div>
+</section>
+
+<section class="rf-brands">
+  <p class="rf-brands-title">Trusted by Leading Brands</p>
+  <div class="rf-brand-row">
+    <span>Nile Atelier</span><span>Delta Botanics</span><span>Studio Masr</span><span>Cairo Loom</span><span>Aura Labs</span>
+  </div>
+</section>
+
+<section class="rf-section">
+  <div class="rf-head">
+    <div>
+      <h2 class="rf-title">Explore Our <span class="rf-accent">Bestsellers</span></h2>
+      <p class="rf-sub">The pieces that sell out first, refreshed every week.</p>
+    </div>
+    <a class="rf-see-all" routerLink="/products">See all</a>
+  </div>
+
+  <div class="rf-tabs">
+    @for (t of tabs; track t.id) {
+      <button class="rf-tab" type="button" [class.is-on]="tab() === t.id" (click)="tab.set(t.id)">{{ t.label }}</button>
+    }
+  </div>
+
+  <div class="rf-grid three">
+    @for (p of bestsellers(); track p._id) {
+      <article class="rf-card is-plain">
+        <div class="rf-tile is-white">
+          @if (img(p)) { <img [src]="img(p)" [alt]="p.name" loading="lazy"> }
+        </div>
+        <div class="rf-card-body">
+          <h3 class="rf-card-name"><a [routerLink]="['/products', p._id]">{{ p.name }}</a></h3>
+          <span class="rf-price">{{ p.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+          <button class="rf-add-full" type="button" (click)="add(p)">Add to cart</button>
+        </div>
+      </article>
+    } @empty {
+      <p class="muted">No products in this category yet.</p>
+    }
+  </div>
+</section>
+
+<section class="rf-section">
+  <div class="rf-head">
+    <div>
+      <h2 class="rf-title">What Our <span class="rf-accent">Customers</span> Say</h2>
+      <p class="rf-sub">Real orders, real reviews from across Egypt.</p>
+    </div>
+  </div>
+
+  <div class="rf-quotes">
+    @for (q of quotes; track q.name) {
+      <article class="rf-quote">
+        <div class="rf-quote-head">
+          <span class="rf-avatar">{{ q.name.charAt(0) }}</span>
+          <div>
+            <div class="rf-quote-name">{{ q.name }}</div>
+            <div class="rf-quote-place">{{ q.role }}</div>
+          </div>
+        </div>
+        <div class="rf-stars is-accent" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rf-quote-text">{{ q.text }}</p>
+      </article>
+    }
+  </div>
+  <div class="rf-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+</section>
+
+<section class="rf-glow">
+  <div class="rf-glow-media">
+    @if (ctaImage()) { <img [src]="ctaImage()" alt="لمسة" loading="lazy"> }
+  </div>
+  <div class="rf-glow-copy">
+    <h2 class="rf-title">Stay Glowing with <span class="rf-accent">لمسة</span></h2>
+    <p class="rf-sub">New pieces land every week. Leave your email and hear first when a favourite is back.</p>
+    <form class="rf-signup" (submit)="$event.preventDefault(); joinList()">
+      <input type="email" placeholder="Your email address" aria-label="Your email address" [value]="email()" (input)="email.set($any($event.target).value)">
+      <button class="rf-btn" type="submit">Notify me</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand brand-footer">
+        <span class="brand-ar">لمسة</span>
+        <span class="brand-lat">Lamsa</span>
+      </div>
+      <p class="muted">A small store for pieces worth keeping: clothing, makeup and skincare, chosen one by one and delivered nationwide.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a routerLink="/products">All products</a>
+      <a routerLink="/products" [queryParams]="{ category: 'clothing' }">Clothing</a>
+      <a routerLink="/products" [queryParams]="{ category: 'makeup' }">Makeup</a>
+      <a routerLink="/products" [queryParams]="{ category: 'skincare' }">Skincare</a>
+      <a routerLink="/cart">Cart</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a routerLink="/products" [queryParams]="{ category: 'clothing' }">Clothing</a>
+      <a routerLink="/products" [queryParams]="{ category: 'makeup' }">Makeup</a>
+      <a routerLink="/products" [queryParams]="{ category: 'skincare' }">Skincare</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a routerLink="/contact">Contact page</a>
+    </div>
+  </div>
+  <div class="footer-pay">
+    <span class="muted">&copy; 2026 Lamsa. All rights reserved.</span>
+    <div class="pay-chips">
+      <span class="pay-chip">Visa</span>
+      <span class="pay-chip">Mastercard</span>
+      <span class="pay-chip">Meeza</span>
+      <span class="pay-chip">Cash on delivery</span>
+    </div>
+    <div class="pay-chips">
+      <a class="pay-chip" routerLink="/about">Privacy</a>
+      <a class="pay-chip" routerLink="/about">Terms</a>
+    </div>
+  </div>
+</footer>

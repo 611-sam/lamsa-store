@@ -1,0 +1,129 @@
+<section class="section">
+  @if (product(); as p) {
+    <div class="details">
+      <div class="details-media">
+        @if (img(p)) { <img [src]="img(p)" [alt]="p.name"> }
+      </div>
+      <div class="details-body">
+        <p class="eyebrow">{{ p.category }}</p>
+        <h1>{{ p.name }}</h1>
+        <p class="rating-line">
+          <span class="stars">
+            @for (star of stars; track star) {
+              <i class="bi" [class.bi-star-fill]="star <= ratingAverage()" [class.bi-star]="star > ratingAverage()"></i>
+            }
+          </span>
+          <span class="muted">{{ ratingCount() ? ratingAverage() + ' from ' + ratingCount() + ' reviews' : 'no reviews yet' }}</span>
+        </p>
+        <p class="price big">{{ p.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</p>
+        <p class="muted">{{ p.description }}</p>
+        @if (optionValues().length) {
+          <div class="option-picker">
+            <span class="option-label">{{ optionLabel() }}</span>
+            <div class="option-chips">
+              @for (value of optionValues(); track value) {
+                <button type="button" class="option-chip" [class.is-on]="chosen() === value"
+                  (click)="choose(value)">{{ value }}</button>
+              }
+            </div>
+          </div>
+        }
+        @if (p.tags?.length) {
+          <p class="tags">
+            @for (tag of p.tags; track tag) { <span>{{ tag }}</span> }
+          </p>
+        }
+        <div class="details-stock">
+          <span class="stock" [class.out]="!stock(p)">{{ stock(p) > 0 ? 'In stock' : 'Out of stock' }}</span>
+          <span class="muted">{{ stock(p) }} available</span>
+        </div>
+        <div class="details-actions">
+          <button class="btn-solid add-btn" type="button" [disabled]="!stock(p)"
+            [class.is-added]="added()" (click)="add(p)">
+            {{ added() ? 'Added' : 'Add to cart' }}
+          </button>
+          <button class="btn-ghost" type="button" (click)="wishlist.toggle(p)">
+            <i class="bi" [class.bi-heart-fill]="wishlist.has(p._id ?? '')" [class.bi-heart]="!wishlist.has(p._id ?? '')"></i>
+            {{ wishlist.has(p._id ?? '') ? 'Saved' : 'Save' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <div class="section-head">
+        <h2>Reviews</h2>
+        <span class="muted">{{ ratingCount() }} in total</span>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-list">
+          @for (review of reviews(); track review._id) {
+            <article class="review">
+              <div class="review-head">
+                <strong>{{ review.name }}</strong>
+                <span class="stars small">
+                  @for (star of stars; track star) {
+                    <i class="bi" [class.bi-star-fill]="star <= review.rating" [class.bi-star]="star > review.rating"></i>
+                  }
+                </span>
+              </div>
+              @if (review.comment) { <p class="muted">{{ review.comment }}</p> }
+              <span class="review-date">{{ review.createdAt | date: 'mediumDate' }}</span>
+            </article>
+          } @empty {
+            <p class="muted">No reviews yet. Be the first to say something about it.</p>
+          }
+        </div>
+
+        <aside class="review-form">
+          <h3>Write a review</h3>
+          <div class="rating-picker">
+            @for (star of stars; track star) {
+              <button type="button" (click)="myRating.set(star)"
+                [attr.aria-label]="star + ' stars'"
+                [class.is-on]="star <= myRating()">
+                <i class="bi bi-star-fill"></i>
+              </button>
+            }
+          </div>
+          <div class="field">
+            <label for="comment">Your review</label>
+            <textarea id="comment" class="form-control" rows="4" [value]="myComment()"
+              (input)="myComment.set($any($event.target).value)" placeholder="How is it in real life?"></textarea>
+          </div>
+          <button class="btn-solid full" type="button" [disabled]="savingReview()" (click)="submitReview()">
+            {{ savingReview() ? 'Saving…' : 'Post review' }}
+          </button>
+          <p class="field-hint">You can update your own review any time.</p>
+        </aside>
+      </div>
+    </div>
+
+    @if (related().length) {
+      <div class="related">
+        <div class="section-head">
+          <h2>You may also like</h2>
+        </div>
+        <div class="grid-products">
+          @for (r of related(); track (r._id ?? r.id ?? r.key)) {
+            <article class="product-card" (click)="open(r)">
+              <div class="product-media">
+                @if (img(r)) { <img [src]="img(r)" [alt]="r.name" loading="lazy"> }
+              </div>
+              <div class="product-body">
+                <span class="product-cat">{{ r.category }}</span>
+                <h3 class="product-name">{{ r.name }}</h3>
+                <div class="product-foot">
+                  <span class="price">{{ r.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
+  } @else {
+    <p class="muted">Loading...</p>
+  }
+</section>

@@ -1,0 +1,52 @@
+<section class="section narrow">
+  <div class="section-head">
+    <h1>My orders</h1>
+    @if (orders().length) {
+      <span class="muted">{{ orders().length }} orders · {{ total() | currency: 'EGP' : 'symbol' : '1.0-0' }} in total</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Loading your orders…</p>
+  } @else if (!orders().length) {
+    <p class="muted">You have not ordered anything yet.</p>
+    <a class="btn-solid" routerLink="/products">Browse products</a>
+  } @else {
+    <div class="order-list">
+      @for (order of orders(); track order._id) {
+        <article class="order-item">
+          <button class="order-head" type="button" (click)="toggle(order._id)">
+            <div>
+              <strong>{{ order.orderNumber }}</strong>
+              <span class="muted">{{ order.createdAt | date: 'mediumDate' }} · {{ itemsCount(order) }} items</span>
+            </div>
+            <div class="order-head-right">
+              <span class="badge" [class]="'badge ' + order.status">{{ order.status }}</span>
+              <strong>{{ order.total | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong>
+            </div>
+          </button>
+
+          @if (open() === order._id) {
+            <div class="order-body">
+              @for (item of order.items; track item.product) {
+                <div class="summary-line">
+                  <span>{{ item.quantity }} × {{ item.name }}</span>
+                  <strong>{{ item.price * item.quantity | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong>
+                </div>
+              }
+              <div class="summary-line"><span>Shipping</span><strong>{{ order.shipping ? (order.shipping | currency: 'EGP' : 'symbol' : '1.0-0') : 'Free' }}</strong></div>
+              @if (order.discount) {
+                <div class="summary-line discount"><span>Coupon {{ order.couponCode }}</span><strong>-{{ order.discount | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+              }
+              <div class="summary-line total"><span>Total</span><strong>{{ order.total | currency: 'EGP' : 'symbol' : '1.0-0' }}</strong></div>
+              <p class="muted order-address">
+                {{ order.shippingAddress.fullName }} · {{ order.shippingAddress.phone }}<br>
+                {{ order.shippingAddress.street }}, {{ order.shippingAddress.city }}
+              </p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,39 @@
+<h1>Sign in</h1>
+<p class="muted">Welcome back.</p>
+@if (returnUrl()) {
+  <p class="notice-line">Sign in to continue — we'll take you back to the page you were on.</p>
+}
+<form (submit)="onSubmit($event)">
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" class="form-control" placeholder="you@example.com"
+      [formField]="loginForm.email" [class.is-invalid]="showError(loginForm.email())">
+    @if (showError(loginForm.email())) {
+      <small class="error-text">{{ loginForm.email().errors()[0].message }}</small>
+    } @else if (submitted() && !loginModel().email.trim()) {
+      <small class="error-text">email is required</small>
+    }
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <div class="password-wrap" [class.has-text]="loginModel().password.length > 0">
+      <input id="password" [type]="showPassword() ? 'text' : 'password'" class="form-control" placeholder="••••••"
+        [formField]="loginForm.password" [class.is-invalid]="showError(loginForm.password())">
+      <button type="button" class="eye-btn" (click)="togglePassword()"
+        [attr.aria-pressed]="showPassword()"
+        [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">
+        @if (showPassword()) { <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg> } @else { <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> }
+      </button>
+    </div>
+    @if (showError(loginForm.password())) {
+      <small class="error-text">{{ loginForm.password().errors()[0].message }}</small>
+    } @else if (submitted() && !loginModel().password.trim()) {
+      <small class="error-text">password is required</small>
+    }
+  </div>
+  <button class="btn-solid full" type="submit">Sign in</button>
+  <div class="form-links">
+    <a class="link-quiet" routerLink="/auth/signup">Create account</a>
+    <a class="link-quiet" routerLink="/auth/forget-password">Forgot password</a>
+  </div>
+</form>

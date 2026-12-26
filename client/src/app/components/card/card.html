@@ -1,0 +1,16 @@
+<article class="product-card">
+  <div class="product-media">
+    @if (img()) {
+      <img [src]="img()" [alt]="product()?.name" loading="lazy">
+    }
+  </div>
+  <div class="product-body">
+    <span class="product-cat">{{ product()?.category }}</span>
+    <h3 class="product-name">{{ product()?.name }}</h3>
+    <p class="product-desc">{{ product()?.description }}</p>
+    <div class="product-foot">
+      <span class="price">{{ product()?.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+      <ng-content></ng-content>
+    </div>
+  </div>
+</article>

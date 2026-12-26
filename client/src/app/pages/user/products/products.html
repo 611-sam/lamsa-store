@@ -1,0 +1,72 @@
+<section class="section shop-page">
+  <div class="shop-head">
+    <div>
+      <p class="eyebrow">The whole collection</p>
+      <h1>Shop all pieces</h1>
+    </div>
+    @if (!productService.products.isLoading() && !productService.products.error()) {
+      <span class="muted">{{ total() }} items</span>
+    }
+  </div>
+
+  <div class="shop-filters">
+    <app-filter></app-filter>
+    <app-sort></app-sort>
+    <app-search></app-search>
+  </div>
+
+  @if (productService.products.isLoading()) {
+    <p class="muted state-line">Loading products…</p>
+  } @else if (productService.products.error()) {
+    <div class="empty-state">
+      <p class="muted">We could not load the products just now.</p>
+      <button class="btn-ghost" type="button" (click)="retry()">Try again</button>
+    </div>
+  }
+
+  <div class="grid-products shop-grid">
+    @for (p of list(); track key(p)) {
+      <article class="product-card">
+        <div class="product-media">
+          @if (img(p)) {
+            <img [src]="img(p)" [alt]="p.name" loading="lazy">
+          }
+          <button class="heart" type="button"
+            [class.is-on]="wishlist.has(key(p))"
+            (click)="wishlist.toggle(p)"
+            [attr.aria-label]="wishlist.has(key(p)) ? 'Remove from wishlist' : 'Save to wishlist'">
+            <i class="bi" [class.bi-heart-fill]="wishlist.has(key(p))" [class.bi-heart]="!wishlist.has(key(p))"></i>
+          </button>
+          <span class="stock" [class.out]="!stock(p)">{{ stock(p) > 0 ? 'In stock' : 'Out of stock' }}</span>
+        </div>
+        <div class="product-body">
+          <span class="product-cat">{{ p.category }}</span>
+          <h3 class="product-name">{{ p.name }}</h3>
+          <div class="product-foot">
+            <span class="price">{{ p.price | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+            <span class="card-actions">
+              <button class="btn-ghost add-btn" type="button" [disabled]="!stock(p)"
+                [class.is-added]="addedKey() === key(p)" (click)="add(p)">
+                {{ addedKey() === key(p) ? 'Added' : 'Add' }}
+              </button>
+              <button class="btn-ghost" (click)="router.navigateByUrl('/products/' + key(p))">Details</button>
+            </span>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      @if (!productService.products.isLoading() && !productService.products.error()) {
+        <div class="empty-state">
+          <p class="muted">No products match this search.</p>
+          <button class="btn-ghost" type="button" (click)="resetFilters()">Clear filters</button>
+        </div>
+      }
+    }
+  </div>
+
+  @if (total()) {
+    <div class="pager">
+      <app-pagination [total]="total()"></app-pagination>
+    </div>
+  }
+</section>

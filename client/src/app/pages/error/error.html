@@ -1,0 +1,11 @@
+<app-theme-toggle [floating]="true" />
+<section class="section narrow center">
+  <h1>{{ title() }}</h1>
+  <p class="muted">{{ message() }}</p>
+  <div class="error-actions">
+    <a class="btn-solid" routerLink="/home">Back home</a>
+    @if (reason() === 'forbidden') {
+      <a class="btn-ghost" routerLink="/auth/login">Sign in</a>
+    }
+  </div>
+</section>

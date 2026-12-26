@@ -1,0 +1,36 @@
+<input type="text" #input class="form-control mb-2">
+<input type="text" #item class="form-control mb-2">
+<input type="text" #item class="form-control mb-2">
+
+<button class="btn-ghost" (click)="toggle()">Toggle</button>
+
+@if (flag()) {
+  <h2>Done</h2>
+} @else {
+  <h2>Wrong</h2>
+}
+
+<select class="form-select my-2" [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+  <option>pending</option>
+  <option>delivered</option>
+  <option>received</option>
+</select>
+
+@switch (mode()) {
+  @case ("pending") { <h2>Order is pending</h2> }
+  @case ("delivered") { <h2>Order is delivered</h2> }
+  @case ("received") { <h2>Order is received</h2> }
+  @default { <h2>Unknown</h2> }
+}
+
+@for (user of users(); track user.id; let i = $index; let even = $even; let odd = $odd) {
+  <h2 [class.text-success]="even" [class.text-danger]="odd">{{ i + 1 }} - {{ user.name }}</h2>
+  @if (user.age > 18) {
+    <span class="badge bg-primary">Adult</span>
+  }
+} @empty {
+  <h2>No Users to show</h2>
+}
+
+<h3>{{ count() }}</h3>
+<button class="btn-solid" (click)="increase()">+1</button>

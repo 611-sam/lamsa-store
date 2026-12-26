@@ -1,0 +1,43 @@
+<div class="admin-head">
+  <h1>Orders</h1>
+  <select class="form-select small" [value]="filter()" (change)="setFilter($any($event.target).value)">
+    <option value="">All statuses</option>
+    @for (status of statuses; track status) {
+      <option [value]="status">{{ status }}</option>
+    }
+  </select>
+</div>
+
+@if (loading()) {
+  <p class="muted">Loading orders…</p>
+} @else {
+  <div class="admin-table orders">
+    <div class="table-row table-head">
+      <span>Order</span><span>Customer</span><span>Items</span><span>Total</span><span>Status</span><span>Placed</span>
+    </div>
+    @for (order of orders(); track order._id) {
+      <div class="table-row">
+        <span><strong>{{ order.orderNumber }}</strong></span>
+        <span>
+          {{ $any(order.user)?.name ?? '—' }}<br>
+          <small class="muted">{{ order.shippingAddress.city }} · {{ order.shippingAddress.phone }}</small>
+        </span>
+        <span>{{ order.items.length }}</span>
+        <span>{{ order.total | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+        <span>
+          <select class="form-select small" [value]="order.status" (change)="change(order, $any($event.target).value)">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </span>
+        <span>
+          {{ order.createdAt | date: 'short' }}
+          <button class="btn-ghost small-danger" type="button" (click)="remove(order)">Delete</button>
+        </span>
+      </div>
+    } @empty {
+      <p class="muted">No orders with this status.</p>
+    }
+  </div>
+}

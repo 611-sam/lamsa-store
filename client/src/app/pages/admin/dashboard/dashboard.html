@@ -1,0 +1,100 @@
+<div class="admin-head">
+  <h1>Overview</h1>
+  <div class="admin-actions">
+    <a class="btn-ghost" routerLink="/admin/orders">Orders</a>
+    <a class="btn-solid" routerLink="/admin/manage-products">Manage products</a>
+  </div>
+</div>
+
+@if (overview(); as o) {
+  <div class="stats-row">
+    <app-admin-card title="Revenue" [value]="o.revenue" icon="bi bi-cash-coin"></app-admin-card>
+    <app-admin-card title="Orders" [value]="o.orders" icon="bi bi-bag-check"></app-admin-card>
+    <app-admin-card title="Products" [value]="o.products" icon="bi bi-box"></app-admin-card>
+    <app-admin-card title="Customers" [value]="o.users" icon="bi bi-people"></app-admin-card>
+    <app-admin-card title="Items sold" [value]="o.itemsSold" icon="bi bi-graph-up"></app-admin-card>
+    <app-admin-card title="Reviews" [value]="o.reviews" icon="bi bi-star"></app-admin-card>
+  </div>
+
+  <div class="admin-grid">
+    <section class="admin-panel">
+      <h3>Last seven days</h3>
+      <div class="chart">
+        @for (day of o.daily; track day.date) {
+          <div class="chart-col">
+            <span class="chart-value">{{ day.revenue | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+            <div class="chart-bar" [style.height.%]="barHeight(day.revenue)"></div>
+            <span class="chart-label">{{ day.date.slice(5) }}</span>
+          </div>
+        } @empty {
+          <p class="muted">No orders in the last seven days.</p>
+        }
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <h3>Orders by status</h3>
+      @for (row of o.ordersByStatus; track row.status) {
+        <div class="summary-line">
+          <span class="badge" [class]="'badge ' + row.status">{{ row.status }}</span>
+          <strong>{{ row.count }}</strong>
+        </div>
+      } @empty {
+        <p class="muted">No orders yet.</p>
+      }
+      <div class="summary-line total">
+        <span>Average order</span>
+        <strong>{{ o.orders ? (o.averageOrderValue | currency: 'EGP' : 'symbol' : '1.0-0') : '—' }}</strong>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <h3>Low stock</h3>
+      @for (product of o.lowStock; track product._id) {
+        <div class="summary-line">
+          <span>{{ product.name }}</span>
+          <strong [class.warn]="product.stock === 0">{{ product.stock }} left</strong>
+        </div>
+      } @empty {
+        <p class="muted">Everything is well stocked.</p>
+      }
+    </section>
+
+    <section class="admin-panel">
+      <h3>Best sellers</h3>
+      @for (product of o.topProducts; track product._id) {
+        <div class="summary-line">
+          <span>{{ product.name }}</span>
+          <strong>{{ product.sold }} sold</strong>
+        </div>
+      } @empty {
+        <p class="muted">Nothing sold yet.</p>
+      }
+    </section>
+  </div>
+
+  <section class="admin-panel">
+    <div class="panel-head">
+      <h3>Recent orders</h3>
+      <a class="link-quiet" routerLink="/admin/orders">All orders</a>
+    </div>
+    <div class="admin-table">
+      <div class="table-row table-head">
+        <span>Order</span><span>Customer</span><span>Total</span><span>Status</span><span>Date</span>
+      </div>
+      @for (order of o.recentOrders; track order._id) {
+        <div class="table-row">
+          <span>{{ order.orderNumber }}</span>
+          <span>{{ $any(order.user)?.name ?? '—' }}</span>
+          <span>{{ order.total | currency: 'EGP' : 'symbol' : '1.0-0' }}</span>
+          <span><span class="badge" [class]="'badge ' + order.status">{{ order.status }}</span></span>
+          <span>{{ order.createdAt | date: 'short' }}</span>
+        </div>
+      } @empty {
+        <p class="muted">No orders yet.</p>
+      }
+    </div>
+  </section>
+} @else {
+  <p class="muted">Loading the numbers…</p>
+}

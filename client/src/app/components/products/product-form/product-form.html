@@ -1,0 +1,64 @@
+<form class="form-grid" (submit)="onSubmit($event)">
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" type="text" class="form-control" placeholder="Product name"
+      [formField]="productForm.name"
+      [class.is-invalid]="showError(productForm.name())">
+    @if (showError(productForm.name())) {
+      <small class="error-text">{{ productForm.name().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="price">Price</label>
+    <input id="price" type="number" class="form-control" placeholder="0"
+      [formField]="productForm.price"
+      [class.is-invalid]="showError(productForm.price())">
+    @if (showError(productForm.price())) {
+      <small class="error-text">{{ productForm.price().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="stock">Stock</label>
+    <input id="stock" type="number" class="form-control" placeholder="0"
+      [formField]="productForm.stock"
+      [class.is-invalid]="showError(productForm.stock())">
+    @if (showError(productForm.stock())) {
+      <small class="error-text">{{ productForm.stock().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="category">Category</label>
+    <select id="category" class="form-select"
+      [formField]="productForm.category"
+      [class.is-invalid]="showError(productForm.category())">
+      <option value="">Select a category</option>
+      <option value="clothing">Clothing</option>
+      <option value="makeup">Makeup</option>
+      <option value="skincare">Skincare</option>
+    </select>
+    @if (showError(productForm.category())) {
+      <small class="error-text">{{ productForm.category().errors()[0].message }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="image">Image</label>
+    <input id="image" type="file" class="form-control" accept="image/*" (change)="onImageChange($event)">
+    @if (imagePreview()) {
+      <img class="preview" [src]="imagePreview()" alt="preview">
+    }
+  </div>
+
+  <div class="field field-wide">
+    <label for="description">Description</label>
+    <textarea id="description" class="form-control" rows="3" placeholder="Product description"
+      [formField]="productForm.description"></textarea>
+  </div>
+
+  <div class="field-wide">
+    <button class="btn-solid" type="submit">Save</button>
+  </div>
+</form>

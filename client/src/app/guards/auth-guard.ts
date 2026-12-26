@@ -1,0 +1,12 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth-service';
+
+export const authGuard: CanActivateFn = (route, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (authService.isLogged()) return true;
+  // Keep the page the user wanted so login can send them back to it.
+  return router.createUrlTree(['/auth/login'], { queryParams: { returnUrl: state.url } });
+};
